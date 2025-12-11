@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gopika S R</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #475569;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        /* Home Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-image {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .objective-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .objective-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .skill-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-list li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .project-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-body {
+            padding: 1.5rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        /* Papers Section */
+        .papers-container {
+            max-width: 800px;
+            margin: 0 auto;
+            margin-top: 2rem;
+        }
+        
+        .paper-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .paper-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .paper-venue {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+            background: var(--light);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            width: fit-content;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+        
+        .contact-details h4 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .contact-details p {
+            color: var(--secondary);
+        }
+        
+        .download-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 3rem;
+            border-radius: 15px;
+            height: fit-content;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .profile-image {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .skill-card, .project-card {
+                padding: 1.5rem;
+            }
+            
+            .hero-section, .contact-section {
+                padding: 2rem 1rem;
+            }
+            
+            .section-header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Quick Navigation */
+        .quick-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .quick-nav-item {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-nav-item:hover,
+        .quick-nav-item.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span>G</span>
+                Gopika S R
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#skills" class="nav-link">Skill Certifications</a></li>
+                <li><a href="#exposures" class="nav-link">Exposures</a></li>
+                <li><a href="#papers-projects" class="nav-link">Papers/Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Quick Navigation Dots -->
+    <div class="quick-nav">
+        <div class="quick-nav-item active" onclick="scrollToSection('home')"></div>
+        <div class="quick-nav-item" onclick="scrollToSection('skills')"></div>
+        <div class="quick-nav-item" onclick="scrollToSection('exposures')"></div>
+        <div class="quick-nav-item" onclick="scrollToSection('papers-projects')"></div>
+        <div class="quick-nav-item" onclick="scrollToSection('contact')"></div>
+    </div>
+
+    <!-- Main Content - Single Page -->
+    <div class="container main-content">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero-section">
+                <div class="profile-image">
+                    <img src="me!.jpg" alt="Gopika S R">
+                </div>
+                <div class="hero-content">
+                    <h1>Gopika S R</h1>
+                    <h2>Electronics & Instrumentation Engineer</h2>
+                    <div class="objective-card">
+                        <h3>Career Objective</h3>
+                        <p>As an Instrumentation Engineer, I aim to leverage my expertise in Web development and automation to design and optimize instrumentation systems. I seek to collaborate in innovative projects and drive technological advancements. Eager to continually enhance my skills while delivering value to the organization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="section-header">
+                <h1>Certifications & Skills</h1>
+                <p>My technical expertise and professional certifications</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                  <div class="skill-icon">🏅</div>
+                    <h3>Certifications</h3>
+                    <ul class="skill-list">
+                        <li>AutoCAD Electrical</li>
+                        <li>Electrical-plan</li>
+                        <li>Smart Plan Instrumentation</li>
+                        <li>Python Essentials</li>
+                        <li>Basics of JAVA</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🛠️</div>
+                    <h3>Engineering Tools</h3>
+                    <ul class="skill-list">
+                        <li>AutoCAD & Eplan</li>
+                        <li>Smart Plant Instrumentation</li>
+                        <li>MATLAB-Simulink</li>
+                        <li>Python Programming</li>
+                        <li>HTML Web Development</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Domain Explorations</h3>
+                    <ul class="skill-list">
+                        <li>Process Control Systems</li>
+                        <li>Instrumentation Engineering</li>
+                        <li>Industrial IoT Applications</li>
+                        <li>Control System Design</li>
+                        <li>Sensor Technology</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">👥</div>
+                    <h3>Professional Skills</h3>
+                    <ul class="skill-list">
+                        <li>Error handling</li>
+                        <li>Communication</li>
+                        <li>Team Leadership</li>
+                        <li>Problem Solving</li>
+                        <li>Time management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exposures Section -->
+        <section id="exposures" class="section">
+            <div class="section-header">
+                <h1>Industrial Exposures</h1>
+                <p>Hands-on training and site visits</p>
+            </div>
+            <div class="section-header">
+                <h2 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 2rem;">Industrial Visits</h2>
+            </div>
+            <div class="projects-container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Benchmark Chocolate Factory</h3>
+                        <p>Ooty</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Gained insights into food processing automation, quality control systems, and industrial instrumentation in chocolate manufacturing.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Malabar Cements</h3>
+                        <p>Kerala</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Observed cement manufacturing processes, process control systems, and industrial automation in large-scale production.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section-header" style="margin-top: 4rem;">
+                <h2 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 2rem;">Inplant Trainings</h2>
+            </div>
+            <div class="projects-container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>AGNI STEELS Ltd.</h3>
+                        <p>Ingoor, Perundurai</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Practical training in steel manufacturing processes, instrumentation systems, and quality control measures in industrial environment.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Industrial Training</span>
+                            <span class="tech-tag">Process Control</span>
+                            <span class="tech-tag">Manufacturing</span>
+                        </div>
+                    </div>
+                  </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>SALZER ELECTRONICS Ltd.</h3>
+                        <p>Chinnamathampalayam, Coimbatore</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Hands-on experience in electronics manufacturing processes, quality assurance, and production line instrumentation.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Electronics</span>
+                            <span class="tech-tag">Manufacturing</span>
+                            <span class="tech-tag">Quality Control</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Papers & Projects Section -->
+        <section id="papers-projects" class="section">
+            <div class="section-header">
+                <h1>Papers and Projects</h1>
+                <p>Academic contributions and technical projects</p>
+            </div>
+            <div class="section-header">
+                <h2 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 2rem;">Papers Presented</h2>
+            </div>
+            <div class="papers-container">
+                <div class="paper-card">
+                    <span class="paper-venue">Coimbatore Institute of Technology</span>
+                    <h3>Inevitability of English in Digitalised World</h3>
+                    <p style="color: var(--secondary); margin-top: 0.5rem;">Research paper exploring the role of English language in digital communication and technology advancement.</p>
+                </div>
+                <div class="paper-card">
+                    <span class="paper-venue">Kongu Engineering College</span>
+                    <h3>The Flexible Battery</h3>
+                    <p style="color: var(--secondary); margin-top: 0.5rem;">Advanced research on flexible battery technologies for wearable electronics and IoT applications.</p>
+                </div>
+                <div class="paper-card">
+                    <span class="paper-venue">KPR Institute of Engineering Technology</span>
+                    <h3>Smart Climate Control</h3>
+                    <p style="color: var(--secondary); margin-top: 0.5rem;">IoT-based intelligent climate control system for optimized energy consumption and environmental management.</p>
+                </div>
+              </div>
+            <div class="section-header" style="margin-top: 4rem;">
+                <h2 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 2rem;">Projects Done</h2>
+            </div>
+            <div class="papers-container">
+                <div class="paper-card">
+                    <span class="paper-venue">Karpagam Institute of Technology</span>
+                    <h3>Sea-food Quality Checker</h3>
+                    <p style="color: var(--secondary); margin-top: 0.5rem;">Designed and implemented a kit that detects freshness of seafoods using gas sensors and integrated control systems.</p>
+                </div>
+                <div class="paper-card">
+                    <span class="paper-venue">Kongu Engineering College</span>
+                    <h3>Voice-controlled Mobile Robot</h3>
+                    <p style="color: var(--secondary); margin-top: 0.5rem;">Designed a robot system that responds to voice commands for navigation and task execution with integrated speech recognition.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-header">
+                <h1>Contact Information</h1>
+                <p>Get in touch for professional opportunities</p>
+            </div>
+            <div class="contact-section">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>Phone Number</h4>
+                            <p>+91 9943870833</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>Email Address</h4>
+                            <p>s.r.gopika.24@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Coimbatore - 641302, Tamil Nadu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-section">
+                  <h3 style="color:var(--dark);margin-bottom:0.5rem">Download Resume</h3>
+                  <p style="color:var(--secondary);margin-bottom:1rem">Get a PDF copy instantly</p>
+                  <button class="download-btn" onclick="genPDF()">
+                  <span>📥</span> Download PDF
+                  </button>
+                  <p style="color:var(--secondary);font-size:0.9rem;margin-top:1rem">Generated from your data</p>
+                  <div id="pdfStatus"></div>
+                </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+
+</script>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Scroll to section
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Quick navigation dots functionality
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            window.scrollTo({
+                top: section.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`.nav-link[href="#${sectionId}"]`).classList.add('active');
+        }
+        
+        // Update active navigation based on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const quickNavItems = document.querySelectorAll('.quick-nav-item');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+            
+            quickNavItems.forEach((item, index) => {
+                item.classList.remove('active');
+                const sectionsOrder = ['home', 'skills', 'exposures', 'papers-projects', 'contact'];
+                if (sectionsOrder[index] === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Download Resume Function
+        function genPDF() {
+    const {jsPDF} = window.jspdf;
+    const doc = new jsPDF();
+    
+    // Header
+    doc.setFontSize(24).setTextColor(37,99,235);
+    doc.text('GOPIKA S R', 20, 20);
+    doc.setFontSize(14).setTextColor(100);
+    doc.text('Electronics & Instrumentation Engineer', 20, 30);
+    
+    // Contact
+    doc.setFontSize(10).setTextColor(0);
+    doc.text('📱 +91 9943870833 | ✉️ s.r.gopika.24@gmail.com', 20, 40);
+    doc.text('📍 Coimbatore - 641302, Tamil Nadu', 20, 46);
+    
+    // Sections
+    const sections = [
+        {title:'CAREER OBJECTIVE', content:'Instrumentation Engineer focused on Web development and automation systems.'},
+        {title:'CERTIFICATIONS', items:['AutoCAD Electrical','Electrical-plan','Smart Plan Instrumentation','Python Essentials','Basics of JAVA']},
+        {title:'TECHNICAL SKILLS', items:['AutoCAD & Eplan','MATLAB-Simulink','Python','HTML','Process Control','IoT Applications']},
+        {title:'PROJECTS', items:['Sea-food Quality Checker (Karpagam IT)','Voice-controlled Mobile Robot (Kongu EC)']}
+    ];
+    
+    let y = 60;
+    sections.forEach(sec => {
+        doc.setFontSize(12).setTextColor(37,99,235).text(sec.title, 20, y);
+        y += 8;
+        if(sec.content) {
+            doc.setFontSize(10).setTextColor(0).text(sec.content, 25, y, {maxWidth:170});
+            y += 15;
+        }
+        if(sec.items) {
+            sec.items.forEach(item => {
+                doc.setFontSize(10).setTextColor(0).text('• ' + item, 25, y);
+                y += 6;
+            });
+            y += 8;
+        }
+    });
+    
+    doc.save('Gopika_SR_Resume.pdf');
+    document.getElementById('pdfStatus').innerHTML = '<p style="color:green;margin-top:10px">✅ PDF Downloaded!</p>';
+}
+    </script>
+</body>
+</html>
